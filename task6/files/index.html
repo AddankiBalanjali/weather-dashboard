@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Dashboard</title>
+  <meta name="description" content="A weather dashboard showing current conditions and a 5-day forecast, with saved user preferences." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <header class="app-header">
+      <h1>🌤️ Weather Dashboard</h1>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark/light theme" title="Toggle theme">🌙</button>
+    </header>
+
+    <main>
+      <!-- Search -->
+      <section class="search-section" aria-label="City search">
+        <form id="searchForm" class="search-form" role="search" autocomplete="off">
+          <label for="citySearch" class="visually-hidden">Search for a city</label>
+          <input
+            type="text"
+            id="citySearch"
+            name="citySearch"
+            placeholder="Search for a city..."
+            aria-describedby="searchHint"
+            autocomplete="off"
+          />
+          <button type="submit" id="searchBtn">Search</button>
+          <button type="button" id="geoBtn" class="icon-btn" title="Use my location" aria-label="Use my current location">📍</button>
+        </form>
+        <ul id="suggestions" class="suggestions" role="listbox" aria-label="City suggestions" hidden></ul>
+        <p id="searchHint" class="hint">Try "London", "New York", or "Tokyo"</p>
+      </section>
+
+      <!-- Units + Favorites -->
+      <section class="controls" aria-label="Preferences">
+        <div class="units-toggle" role="group" aria-label="Temperature units">
+          <button type="button" id="unitC" class="unit-btn active" data-unit="metric">°C</button>
+          <button type="button" id="unitF" class="unit-btn" data-unit="imperial">°F</button>
+        </div>
+        <button type="button" id="favBtn" class="fav-btn" aria-pressed="false" title="Save as favorite city">
+          ☆ Save as favorite
+        </button>
+      </section>
+
+      <!-- Status area: loading / error -->
+      <div id="statusArea" aria-live="polite">
+        <div id="loading" class="loading" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading weather data...</p>
+        </div>
+        <div id="errorBox" class="error-box" role="alert" hidden>
+          <p id="errorMessage"></p>
+          <button id="retryBtn" type="button">Retry</button>
+        </div>
+      </div>
+
+      <!-- Current weather -->
+      <section id="currentWeather" class="current-weather card" hidden aria-live="polite">
+        <div class="current-main">
+          <div>
+            <h2 id="cityName">--</h2>
+            <p id="dateTime" class="muted">--</p>
+            <p id="description" class="description">--</p>
+          </div>
+          <div class="temp-block">
+            <img id="weatherIcon" src="" alt="" width="80" height="80" />
+            <span id="temperature" class="temperature">--°</span>
+          </div>
+        </div>
+        <div class="current-details">
+          <div class="detail">
+            <span class="label">Feels like</span>
+            <span id="feelsLike" class="value">--°</span>
+          </div>
+          <div class="detail">
+            <span class="label">Humidity</span>
+            <span id="humidity" class="value">--%</span>
+          </div>
+          <div class="detail">
+            <span class="label">Wind</span>
+            <span id="windSpeed" class="value">-- m/s</span>
+          </div>
+          <div class="detail">
+            <span class="label">Pressure</span>
+            <span id="pressure" class="value">-- hPa</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-day forecast -->
+      <section id="forecastSection" class="forecast-section" hidden aria-label="5-day forecast">
+        <h3>5-Day Forecast</h3>
+        <div id="forecastList" class="forecast-list"></div>
+      </section>
+
+      <!-- Favorites -->
+      <section id="favoritesSection" class="favorites-section" aria-label="Favorite cities">
+        <h3>Favorite Cities</h3>
+        <div id="favoritesList" class="favorites-list">
+          <p class="muted" id="noFavorites">No favorites saved yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Data by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+    </footer>
+  </div>
+
+  <!-- Config: put your API key in js/api.js -->
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
